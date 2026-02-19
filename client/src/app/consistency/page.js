@@ -109,6 +109,22 @@ export default function ConsistencyPage() {
         <div className="page-content">
             <header className="mb-8" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
+                    <button
+                        onClick={() => window.location.href = '/dashboard'} // Using window.location to ensure full navigation if router unavailable
+                        style={{
+                            background: 'none',
+                            border: 'none',
+                            color: 'var(--text-secondary)',
+                            marginBottom: '12px',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            fontSize: '14px'
+                        }}
+                    >
+                        ← Back to Command Center
+                    </button>
                     <h1 style={{ fontSize: '28px', fontWeight: '800', marginBottom: '8px' }}>
                         Consistency Hub
                     </h1>

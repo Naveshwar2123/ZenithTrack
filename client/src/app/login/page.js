@@ -93,6 +93,38 @@ export default function LoginPage() {
                         <div className="signup-link">
                             <Link href="/register">Signup</Link>
                         </div>
+                        <div style={{ marginTop: '24px', textAlign: 'center', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '20px' }}>
+                            <Link
+                                href="/team"
+                                style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '8px',
+                                    padding: '10px',
+                                    color: 'var(--text-secondary)',
+                                    textDecoration: 'none',
+                                    fontSize: '14px',
+                                    fontWeight: '500',
+                                    background: 'transparent',
+                                    borderRadius: '8px',
+                                    transition: 'all 0.2s',
+                                    border: 'none',
+                                    opacity: 0.8
+                                }}
+                                onMouseOver={(e) => {
+                                    e.currentTarget.style.color = 'var(--accent-sunset)';
+                                    e.currentTarget.style.opacity = '1';
+                                    e.currentTarget.style.transform = 'translateY(-2px)';
+                                }}
+                                onMouseOut={(e) => {
+                                    e.currentTarget.style.color = 'var(--text-secondary)';
+                                    e.currentTarget.style.opacity = '0.8';
+                                    e.currentTarget.style.transform = 'translateY(0)';
+                                }}
+                            >
+                                👥 Meet the Developers
+                            </Link>
+                        </div>
                     </form>
                 </div>
 

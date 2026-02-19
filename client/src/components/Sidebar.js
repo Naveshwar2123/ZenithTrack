@@ -16,7 +16,6 @@ const navItems = [
 ];
 
 const bottomItems = [
-    { href: '/team', icon: '👥', label: 'The Guild' },
     { href: '/settings', icon: '🛠', label: 'The Forge' },
 ];
 
