@@ -10,6 +10,7 @@ const scheduleRoutes = require('./routes/schedule');
 const analyticsRoutes = require('./routes/analytics');
 const consistencyRoutes = require('./routes/consistency');
 const workspaceRoutes = require('./routes/workspaces');
+const studySessionRoutes = require('./routes/studySessions');
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use('/api/schedule', scheduleRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/consistency', consistencyRoutes);
 app.use('/api/workspaces', workspaceRoutes);
+app.use('/api/study-sessions', studySessionRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
