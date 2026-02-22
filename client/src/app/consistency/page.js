@@ -180,7 +180,7 @@ export default function ConsistencyPage() {
                             Complete
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <div style={{ width: '12px', height: '12px', borderRadius: '4px', background: 'var(--accent-sunset)' }}></div>
+                            <div style={{ width: '12px', height: '12px', borderRadius: '4px', background: '#f5c518' }}></div>
                             Partial
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
