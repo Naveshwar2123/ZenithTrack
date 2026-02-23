@@ -3,11 +3,11 @@
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 
 export default function ConsistencyChart({ logs }) {
-    // Process logs for the last 14 days
+    // Process logs for the last 30 days
     const data = [];
     const today = new Date();
 
-    for (let i = 13; i >= 0; i--) {
+    for (let i = 29; i >= 0; i--) {
         const d = new Date();
         d.setDate(today.getDate() - i);
         const dateStr = d.toISOString().split('T')[0];
@@ -39,7 +39,7 @@ export default function ConsistencyChart({ logs }) {
     return (
         <div className="glass-card" style={{ padding: '24px', marginBottom: '24px', height: '350px' }}>
             <h3 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '20px', color: 'var(--text-primary)' }}>
-                Velocity Analytics (14 Days)
+                Velocity Analytics (30 Days)
             </h3>
             <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={data}>

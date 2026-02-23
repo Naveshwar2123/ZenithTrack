@@ -67,7 +67,12 @@ export default function TimerPage() {
 
     const handleStart = () => setRunning(true);
     const handlePause = () => setRunning(false);
-    const handleReset = () => { setRunning(false); setElapsed(0); };
+    const handleReset = () => {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+        setRunning(false);
+        setElapsed(0);
+    };
 
     const handleStop = async () => {
         if (elapsed === 0) return;
@@ -248,9 +253,9 @@ export default function TimerPage() {
                             ⏹ Stop & Save
                         </button>
                         <button
-                            className={`timer-btn btn-reset ${elapsed === 0 ? 'btn-disabled' : ''}`}
+                            className={`timer-btn btn-reset ${!running && elapsed === 0 ? 'btn-disabled' : ''}`}
                             onClick={handleReset}
-                            disabled={elapsed === 0}
+                            disabled={!running && elapsed === 0}
                         >
                             ↺ Reset
                         </button>

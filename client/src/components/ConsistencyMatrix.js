@@ -19,13 +19,18 @@ export default function ConsistencyMatrix({ startDate, logs, onUpdate }) {
     const [newCatInput, setNewCatInput] = useState('');
     const [showAddInput, setShowAddInput] = useState(false);
 
-    // Generate last 30 days
+    // Generate days for the CURRENT month only (1st → today)
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const todayDate = now.getDate();
     const days = [];
-    for (let i = 0; i < 30; i++) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
-        days.push(d.toISOString().split('T')[0]);
+    for (let d = 1; d <= todayDate; d++) {
+        const date = new Date(year, month, d);
+        days.push(date.toISOString().split('T')[0]);
     }
+    // Show newest first
+    days.reverse();
 
     const getStatus = (date, category) => {
         const log = logs.find(l => l.date === date);
