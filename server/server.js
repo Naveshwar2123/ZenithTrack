@@ -44,11 +44,15 @@ app.use((err, req, res, next) => {
 // Start server
 const PORT = process.env.PORT || 5000;
 
-const startServer = async () => {
-    await connectDB();
+// Connect to Database
+connectDB();
+
+// Only listen locally, Vercel will handle the routing via module export
+if (process.env.NODE_ENV !== 'production') {
     app.listen(PORT, () => {
         console.log(`🚀 ZenithTrack API running on port ${PORT}`);
     });
-};
+}
 
-startServer();
+// Export the Express API for Serverless Functions
+module.exports = app;
