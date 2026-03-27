@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import ConsistencyMatrix from '@/components/ConsistencyMatrix';
 import ConsistencyStats from '@/components/ConsistencyStats';
 import ConsistencyChart from '@/components/ConsistencyChart';
+import { Download } from 'lucide-react';
 import axios from 'axios';
 
 export default function ConsistencyPage() {
@@ -157,7 +158,7 @@ export default function ConsistencyPage() {
                         e.currentTarget.style.color = 'var(--accent-sunset)';
                     }}
                 >
-                    📥 Export Data
+                    <Download size={16} /> Export Data
                 </button>
             </header>
 
@@ -188,7 +189,7 @@ export default function ConsistencyPage() {
                             Missed
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <div style={{ width: '12px', height: '12px', borderRadius: '4px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.1)' }}></div>
+                            <div style={{ width: '12px', height: '12px', borderRadius: '4px', background: 'rgba(0, 0, 0, 0.04)', border: '1px solid rgba(0, 0, 0, 0.05)' }}></div>
                             No Tasks
                         </div>
                     </div>

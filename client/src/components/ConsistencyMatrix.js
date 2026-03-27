@@ -6,7 +6,7 @@ const DEFAULT_CATEGORIES = ['Development', 'Career', 'AI/ML', 'Mindset', 'DSA'];
 const STATUS_FLOW = ['No Tasks', 'Complete', 'Partial', 'Missed'];
 
 const STATUS_COLORS = {
-    'No Tasks': 'rgba(255, 255, 255, 0.05)',
+    'No Tasks': 'rgba(0, 0, 0, 0.04)',
     'Complete': 'var(--accent-emerald)',
     'Partial': '#f5c518',
     'Missed': 'var(--accent-rose)'
@@ -90,9 +90,9 @@ export default function ConsistencyMatrix({ startDate, logs, onUpdate }) {
                     padding-bottom: 20px;
                 }
                 .matrix-table {
-                    width: 100%;
+                    width: max-content;
                     border-collapse: separate;
-                    border-spacing: 4px;
+                    border-spacing: 6px 8px;
                 }
                 .matrix-header {
                     text-align: center;
@@ -156,11 +156,15 @@ export default function ConsistencyMatrix({ startDate, logs, onUpdate }) {
                 }
                 .matrix-cell {
                     width: 60px;
-                    height: 40px;
-                    border-radius: 6px;
+                    height: 44px;
+                    border-radius: 8px;
                     cursor: pointer;
                     transition: all 0.2s ease;
                     position: relative;
+                    border: 1px solid rgba(0, 0, 0, 0.05);
+                }
+                :global(.dark) .matrix-cell {
+                    border: 1px solid rgba(255, 255, 255, 0.05);
                 }
                 .matrix-cell:hover {
                     opacity: 0.8;

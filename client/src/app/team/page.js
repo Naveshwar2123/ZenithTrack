@@ -18,8 +18,8 @@ const developers = [
             linkedin: 'https://www.linkedin.com/in/rishabh-malviya-59713b318/',
             email: 'malviyarishabh88@gmail.com',
         },
-        gradient: 'linear-gradient(135deg, #FF6B35, #E85D26)',
-        glowColor: 'rgba(255, 107, 53, 0.4)',
+        gradient: 'linear-gradient(135deg, #6C63FF, #5A52E0)',
+        glowColor: 'rgba(108, 99, 255, 0.4)',
     },
     {
         name: 'Snehal Kushwaha',
@@ -198,8 +198,8 @@ const TeamContent = ({ publicView }) => {
                             margin: '0 auto 24px',
                             borderRadius: '50%',
                             overflow: 'hidden',
-                            border: '3px solid rgba(255, 107, 53, 0.5)',
-                            boxShadow: '0 0 20px rgba(255, 107, 53, 0.2)'
+                            border: '3px solid rgba(108, 99, 255, 0.5)',
+                            boxShadow: '0 0 20px rgba(108, 99, 255, 0.2)'
                         }}
                     >
                         <img
@@ -208,7 +208,7 @@ const TeamContent = ({ publicView }) => {
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             onError={(e) => {
                                 e.target.style.display = 'none';
-                                e.target.parentElement.innerHTML = '<div style="width:100%;height:100%;background:linear-gradient(135deg, #FF6B35, #E85D26);display:flex;align-items:center;justify-content:center;color:#fff;font-size:32px;font-weight:bold">BK</div>';
+                                e.target.parentElement.innerHTML = '<div style="width:100%;height:100%;background:linear-gradient(135deg, #6C63FF, #5A52E0);display:flex;align-items:center;justify-content:center;color:#fff;font-size:32px;font-weight:bold">BK</div>';
                             }}
                         />
                     </div>
@@ -222,7 +222,7 @@ const TeamContent = ({ publicView }) => {
                     </p>
 
                     <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', marginBottom: '32px' }}>
-                        <span style={{ fontSize: '12px', padding: '4px 12px', borderRadius: '12px', background: 'rgba(255, 107, 53, 0.1)', color: 'var(--accent-sunset)', border: '1px solid rgba(255, 107, 53, 0.2)' }}>#leadership</span>
+                        <span style={{ fontSize: '12px', padding: '4px 12px', borderRadius: '12px', background: 'rgba(108, 99, 255, 0.1)', color: 'var(--accent-sunset)', border: '1px solid rgba(108, 99, 255, 0.2)' }}>#leadership</span>
                         <span style={{ fontSize: '12px', padding: '4px 12px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.1)', color: '#fff', border: '1px solid rgba(255, 255, 255, 0.2)' }}>#mentor</span>
                     </div>
 

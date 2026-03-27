@@ -10,13 +10,13 @@ import {
     XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart
 } from 'recharts';
 
-const COLORS = ['#FF6B35', '#2ECC71', '#FFD700', '#E74C3C', '#9B59B6', '#3498DB'];
+const COLORS = ['#6C63FF', '#2ECC71', '#FFD700', '#E74C3C', '#9B59B6', '#3498DB'];
 
 const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
         return (
             <div style={{
-                background: 'rgba(34, 38, 46, 0.95)', border: '1px solid rgba(255, 107, 53, 0.2)',
+                background: 'rgba(34, 38, 46, 0.95)', border: '1px solid rgba(108, 99, 255, 0.2)',
                 borderRadius: '8px', padding: '10px 14px', fontSize: '12px'
             }}>
                 <p style={{ fontWeight: 600, marginBottom: '4px' }}>{label}</p>
@@ -77,7 +77,7 @@ export default function AnalyticsPage() {
     const rate = kpis.completionRate || 0;
 
     const kpiCards = [
-        { icon: '⚔️', label: 'STR — Quests Done', value: completed, color: '#FF6B35' },
+        { icon: '⚔️', label: 'STR — Quests Done', value: completed, color: '#6C63FF' },
         { icon: '🎯', label: 'INT — Focus Rate', value: `${rate}%`, color: '#9B59B6' },
         { icon: '📈', label: 'DEX — Completion', value: `${rate}%`, color: '#2ECC71' },
         { icon: '🔥', label: 'VIT — Weekly', value: `${kpis.weekCompleted || 0}/${kpis.weekTasks || 0}`, color: '#FFD700' },
@@ -129,15 +129,15 @@ export default function AnalyticsPage() {
                                     <AreaChart data={progress}>
                                         <defs>
                                             <linearGradient id="colorRate" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="5%" stopColor="#FF6B35" stopOpacity={0.3} />
-                                                <stop offset="95%" stopColor="#FF6B35" stopOpacity={0} />
+                                                <stop offset="5%" stopColor="#6C63FF" stopOpacity={0.3} />
+                                                <stop offset="95%" stopColor="#6C63FF" stopOpacity={0} />
                                             </linearGradient>
                                         </defs>
                                         <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,107,53,0.08)" />
                                         <XAxis dataKey="date" stroke="#6B6775" fontSize={11} />
                                         <YAxis stroke="#6B6775" fontSize={11} />
                                         <Tooltip content={<CustomTooltip />} />
-                                        <Area type="monotone" dataKey="completionRate" name="Rate %" stroke="#FF6B35" fill="url(#colorRate)" strokeWidth={2} />
+                                        <Area type="monotone" dataKey="completionRate" name="Rate %" stroke="#6C63FF" fill="url(#colorRate)" strokeWidth={2} />
                                     </AreaChart>
                                 </ResponsiveContainer>
                             ) : (

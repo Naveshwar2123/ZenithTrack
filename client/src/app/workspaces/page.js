@@ -189,7 +189,7 @@ export default function WorkspacesDashboard() {
                         }}
                         onMouseOver={(e) => {
                             e.currentTarget.style.borderColor = 'var(--primary-color)';
-                            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)';
+                            e.currentTarget.style.background = 'rgba(108, 99, 255, 0.04)';
                             e.currentTarget.style.color = 'var(--primary-color)';
                         }}
                         onMouseOut={(e) => {
@@ -236,7 +236,7 @@ export default function WorkspacesDashboard() {
                                         background: 'var(--bg-tertiary)',
                                         border: '1px solid var(--border-color)',
                                         borderRadius: '8px',
-                                        color: '#fff',
+                                        color: 'var(--text-primary)',
                                         outline: 'none'
                                     }}
                                 />
@@ -254,7 +254,7 @@ export default function WorkspacesDashboard() {
                                         background: 'var(--bg-tertiary)',
                                         border: '1px solid var(--border-color)',
                                         borderRadius: '8px',
-                                        color: '#fff',
+                                        color: 'var(--text-primary)',
                                         outline: 'none',
                                         resize: 'none'
                                     }}

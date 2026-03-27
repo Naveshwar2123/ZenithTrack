@@ -46,8 +46,16 @@ export function AuthProvider({ children }) {
         window.location.href = '/login';
     };
 
+    const loginWithOtp = async (email, otp) => {
+        const { data } = await authAPI.verifyOtp({ email, otp });
+        localStorage.setItem('zenith_token', data.token);
+        localStorage.setItem('zenith_user', JSON.stringify(data.user));
+        setUser(data.user);
+        return data;
+    };
+
     return (
-        <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+        <AuthContext.Provider value={{ user, loading, login, register, logout, loginWithOtp }}>
             {children}
         </AuthContext.Provider>
     );

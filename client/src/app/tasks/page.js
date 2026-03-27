@@ -10,7 +10,7 @@ function spawnConfetti() {
     const container = document.createElement('div');
     container.className = 'confetti-container';
     document.body.appendChild(container);
-    const colors = ['#FF6B35', '#2ECC71', '#FFD700', '#9B59B6', '#3498DB'];
+    const colors = ['#6C63FF', '#2ECC71', '#FFD700', '#9B59B6', '#3498DB'];
     for (let i = 0; i < 25; i++) {
         const p = document.createElement('div');
         p.className = 'confetti-particle';

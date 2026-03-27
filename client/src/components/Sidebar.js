@@ -5,19 +5,20 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import SettingsPanel from '@/components/SettingsPanel';
+import { LayoutDashboard, CheckSquare, CalendarDays, LineChart, Target, Timer, Folder, Settings, User } from 'lucide-react';
 
 const navItems = [
-    { href: '/dashboard', icon: '🏰', label: 'Command Center' },
-    { href: '/tasks', icon: '⚔️', label: 'Quests' },
-    { href: '/calendar', icon: '📜', label: 'Quest Log' },
-    { href: '/analytics', icon: '📊', label: 'Stats' },
-    { href: '/consistency', icon: '🎯', label: 'Consistency' },
-    { href: '/timer', icon: '⏱️', label: 'Focus Timer' },
-    { href: '/workspaces', icon: '🗂️', label: 'Workspaces' },
+    { href: '/dashboard', icon: <LayoutDashboard size={18} />, label: 'Dashboard' },
+    { href: '/tasks', icon: <CheckSquare size={18} />, label: 'Tasks' },
+    { href: '/calendar', icon: <CalendarDays size={18} />, label: 'Calendar' },
+    { href: '/analytics', icon: <LineChart size={18} />, label: 'Analytics' },
+    { href: '/consistency', icon: <Target size={18} />, label: 'Consistency' },
+    { href: '/timer', icon: <Timer size={18} />, label: 'Focus Timer' },
+    { href: '/workspaces', icon: <Folder size={18} />, label: 'Workspaces' },
 ];
 
 const bottomItems = [
-    { href: '/settings', icon: '🛠', label: 'The Forge' },
+    { href: '/settings', icon: <Settings size={18} />, label: 'Settings' },
 ];
 
 export default function Sidebar() {
@@ -38,7 +39,7 @@ export default function Sidebar() {
         <>
             <aside className="sidebar">
                 <div className="sidebar-brand">
-                    <div className="sidebar-brand-icon">⚔️</div>
+                    <div className="sidebar-brand-icon">Z</div>
                     <span className="sidebar-brand-text">ZenithTrack</span>
                 </div>
 
@@ -57,7 +58,7 @@ export default function Sidebar() {
                 </div>
 
                 <nav className="sidebar-nav">
-                    <div className="sidebar-section-label">Quest Hub</div>
+                    <div className="sidebar-section-label">Navigation</div>
                     {navItems.map((item) => (
                         <Link
                             key={item.href}
@@ -69,7 +70,7 @@ export default function Sidebar() {
                         </Link>
                     ))}
 
-                    <div className="sidebar-section-label">System</div>
+                    <div className="sidebar-section-label">Preferences</div>
                     {bottomItems.map((item) => (
                         <Link
                             key={item.href}
@@ -87,7 +88,9 @@ export default function Sidebar() {
                         <div className="sidebar-avatar">{initials}</div>
                         <div className="sidebar-user-info">
                             <div className="sidebar-user-name">{user?.name || 'Adventurer'}</div>
-                            <div className="sidebar-user-type">🛡 {user?.type || 'Explorer'}</div>
+                            <div className="sidebar-user-type" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                <User size={12} /> {user?.type || 'User'}
+                            </div>
                         </div>
                     </div>
                 </div>

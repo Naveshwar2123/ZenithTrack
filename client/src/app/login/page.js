@@ -85,7 +85,7 @@ export default function LoginPage() {
                             <label>Password</label>
                         </div>
                         <div className="forgot-password">
-                            <a href="#">Forgot Password?</a>
+                            <Link href="/forgot-password">Forgot Password?</Link>
                         </div>
                         <button type="submit" className="login-btn" disabled={loading}>
                             {loading ? 'Logging in...' : 'Login'}
@@ -175,7 +175,7 @@ export default function LoginPage() {
                     width: 48px;
                     height: 48px;
                     border-radius: 50%;
-                    border: 2px solid rgba(255, 107, 53, 0.3);
+                    border: 2px solid rgba(108, 99, 255, 0.3);
                     cursor: pointer;
                     font-size: 22px;
                     display: flex;
@@ -190,13 +190,13 @@ export default function LoginPage() {
 
                 .light .theme-toggle {
                     background: rgba(0, 0, 0, 0.05);
-                    border-color: rgba(255, 107, 53, 0.4);
+                    border-color: rgba(108, 99, 255, 0.4);
                 }
 
                 .theme-toggle:hover {
                     transform: scale(1.1) rotate(20deg);
-                    border-color: #FF6B35;
-                    box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+                    border-color: #6C63FF;
+                    box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
                 }
 
                 .ring-wrapper {
@@ -229,7 +229,7 @@ export default function LoginPage() {
 
                 @keyframes animateBlink {
                     0% {
-                        background: #FF6B35;
+                        background: #6C63FF;
                     }
                     25% {
                         background: inherit;
@@ -249,7 +249,7 @@ export default function LoginPage() {
 
                 h2 {
                     font-size: 2em;
-                    color: #FF6B35;
+                    color: #6C63FF;
                     text-align: center;
                 }
 
@@ -293,7 +293,7 @@ export default function LoginPage() {
 
                 .input-box input:focus,
                 .input-box input:valid {
-                    border-color: #FF6B35;
+                    border-color: #6C63FF;
                 }
 
                 .input-box label {
@@ -319,7 +319,7 @@ export default function LoginPage() {
                     top: 1px;
                     font-size: 0.8em;
                     padding: 0 6px;
-                    color: #FF6B35;
+                    color: #6C63FF;
                 }
 
                 .dark .input-box input:focus ~ label,
@@ -353,14 +353,14 @@ export default function LoginPage() {
 
                 .forgot-password a:hover {
                     text-decoration: underline;
-                    color: #FF6B35;
+                    color: #6C63FF;
                 }
 
                 .login-btn {
                     width: 100%;
                     height: 45px;
                     border-radius: 45px;
-                    background: #FF6B35;
+                    background: #6C63FF;
                     border: none;
                     outline: none;
                     cursor: pointer;
@@ -372,7 +372,7 @@ export default function LoginPage() {
                 }
 
                 .login-btn:hover {
-                    background: #E85D26;
+                    background: #5A52E0;
                     transform: scale(1.02);
                 }
 
@@ -389,7 +389,7 @@ export default function LoginPage() {
 
                 .signup-link :global(a) {
                     font-size: 1em;
-                    color: #FF6B35;
+                    color: #6C63FF;
                     text-decoration: none;
                     font-weight: 600;
                 }

@@ -5,6 +5,7 @@ import axios from 'axios';
 import {
     BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell
 } from 'recharts';
+import { Play, Pause, Square, RotateCcw, Timer as TimerIcon, Save, TrendingUp, BookOpen } from 'lucide-react';
 
 const API = 'http://localhost:5000/api/study-sessions';
 const getToken = () => typeof window !== 'undefined' ? localStorage.getItem('zenith_token') : null;
@@ -20,11 +21,17 @@ function todayStr() {
     return new Date().toISOString().split('T')[0];
 }
 
-function getLast7Days() {
+function getCurrentWeek() {
+    const today = new Date();
+    // getDay() gives 0 for Sun, 1 for Mon. We want Mon=0, Sun=6
+    const dayOfWeek = today.getDay() === 0 ? 6 : today.getDay() - 1;
+    const monday = new Date(today);
+    monday.setDate(today.getDate() - dayOfWeek);
+    
     const days = [];
-    for (let i = 6; i >= 0; i--) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
+    for (let i = 0; i < 7; i++) {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
         days.push({
             date: d.toISOString().split('T')[0],
             label: d.toLocaleDateString('en-US', { weekday: 'short' })
@@ -97,8 +104,8 @@ export default function TimerPage() {
     const todaySessions = sessions.filter(s => s.date === todayStr());
     const todayTotal = todaySessions.reduce((sum, s) => sum + s.duration, 0);
 
-    // 7-day chart data
-    const last7 = getLast7Days();
+    // Current week chart data
+    const last7 = getCurrentWeek();
     const chartData = last7.map(day => {
         const dayTotal = sessions
             .filter(s => s.date === day.date)
@@ -217,7 +224,9 @@ export default function TimerPage() {
                     >
                         ← Back to Command Center
                     </button>
-                    <h1 style={{ fontSize: '28px', fontWeight: '800', marginBottom: '8px' }}>⏱️ Focus Timer</h1>
+                    <h1 style={{ fontSize: '28px', fontWeight: '800', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <TimerIcon size={28} className="text-accent-primary" /> Focus Timer
+                    </h1>
                     <p style={{ color: 'var(--text-secondary)' }}>Track your study sessions and visualize your daily progress.</p>
                 </header>
 
@@ -233,16 +242,16 @@ export default function TimerPage() {
 
                     <div className="timer-clock">{formatDuration(elapsed)}</div>
 
-                    {saving && <div className="saving-badge">💾 Saving session...</div>}
+                    {saving && <div className="saving-badge" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><Save size={14} /> Saving session...</div>}
 
                     <div className="timer-btn-row">
                         {!running ? (
                             <button className="timer-btn btn-start" onClick={handleStart}>
-                                ▶ {elapsed > 0 ? 'Resume' : 'Start'}
+                                <Play size={16} fill="currentColor" /> {elapsed > 0 ? 'Resume' : 'Start'}
                             </button>
                         ) : (
                             <button className="timer-btn btn-pause" onClick={handlePause}>
-                                ⏸ Pause
+                                <Pause size={16} fill="currentColor" /> Pause
                             </button>
                         )}
                         <button
@@ -250,14 +259,14 @@ export default function TimerPage() {
                             onClick={handleStop}
                             disabled={elapsed === 0 || saving}
                         >
-                            ⏹ Stop & Save
+                            <Square size={16} fill="currentColor" /> Stop & Save
                         </button>
                         <button
                             className={`timer-btn btn-reset ${!running && elapsed === 0 ? 'btn-disabled' : ''}`}
                             onClick={handleReset}
                             disabled={!running && elapsed === 0}
                         >
-                            ↺ Reset
+                            <RotateCcw size={16} /> Reset
                         </button>
                     </div>
 
@@ -275,7 +284,7 @@ export default function TimerPage() {
                             {todaySessions.map(s => (
                                 <div key={s._id} className="session-item">
                                     <div>
-                                        <div className="session-label">📚 {s.label}</div>
+                                        <div className="session-label" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><BookOpen size={14} /> {s.label}</div>
                                         <div className="session-time">
                                             {new Date(s.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
                                         </div>
@@ -289,7 +298,7 @@ export default function TimerPage() {
 
                 {/* 7-day Chart */}
                 <div className="glass-card" style={{ padding: '28px' }}>
-                    <h3 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '4px' }}>📈 Study Hours — Last 7 Days</h3>
+                    <h3 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}><TrendingUp size={18} className="text-accent-emerald" /> Study Hours — This Week</h3>
                     <p style={{ color: 'var(--text-muted)', fontSize: '13px', marginBottom: '24px' }}>
                         Total hours studied per day. Click Stop & Save to record each session.
                     </p>
@@ -300,8 +309,8 @@ export default function TimerPage() {
                             <YAxis
                                 tick={{ fill: 'var(--text-muted)', fontSize: 12 }}
                                 axisLine={false}
-                                tickLine={false}
-                                tickFormatter={v => `${v}h`}
+                                domain={[0, 18]}
+                                ticks={[0, 3, 6, 9, 12, 15, 18]}
                             />
                             <Tooltip
                                 content={({ active, payload, label: lbl }) => {
@@ -316,7 +325,7 @@ export default function TimerPage() {
                                     return null;
                                 }}
                             />
-                            <Bar dataKey="hours" radius={[6, 6, 0, 0]}>
+                            <Bar dataKey="hours" radius={[6, 6, 0, 0]} minPointSize={4}>
                                 {chartData.map((entry, i) => (
                                     <Cell
                                         key={i}

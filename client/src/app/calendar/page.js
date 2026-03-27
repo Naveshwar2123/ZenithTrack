@@ -13,7 +13,7 @@ export default function CalendarPage() {
     const [schedules, setSchedules] = useState([]);
     const [showModal, setShowModal] = useState(false);
     const [selectedDate, setSelectedDate] = useState(null);
-    const [formData, setFormData] = useState({ title: '', startTime: '', endTime: '', color: '#FF6B35', description: '' });
+    const [formData, setFormData] = useState({ title: '', startTime: '', endTime: '', color: '#6C63FF', description: '' });
 
     useEffect(() => { loadSchedules(); }, [currentDate]);
 
@@ -79,7 +79,7 @@ export default function CalendarPage() {
             title: '',
             startTime: `${dateStr}T09:00`,
             endTime: `${dateStr}T10:00`,
-            color: '#FF6B35',
+            color: '#6C63FF',
             description: ''
         });
         setShowModal(true);
@@ -113,7 +113,7 @@ export default function CalendarPage() {
 
     // RPG-rarity inspired color options
     const colorOptions = [
-        { color: '#FF6B35', label: 'Epic' },
+        { color: '#6C63FF', label: 'Epic' },
         { color: '#2ECC71', label: 'Uncommon' },
         { color: '#FFD700', label: 'Legendary' },
         { color: '#E74C3C', label: 'Danger' },
