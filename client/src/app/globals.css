@@ -90,6 +90,8 @@ html.dark {
   --text-secondary: #9CA3AF;
   --text-muted: #6B7280;
   
+  --gradient-dark: linear-gradient(180deg, #13141C 0%, #0A0A0F 50%, #050508 100%);
+  
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
@@ -450,7 +452,7 @@ img {
   left: var(--sidebar-width);
   right: 0;
   height: var(--header-height);
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-color);
@@ -1190,66 +1192,76 @@ img {
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 1px;
-  background: var(--border-color);
-  border-radius: var(--radius-lg);
+  background: transparent;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
 }
 
 .calendar-header-cell {
-  background: var(--bg-tertiary);
+  background: var(--bg-secondary);
   padding: 12px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .calendar-cell {
-  background: var(--bg-secondary);
-  min-height: 100px;
+  background: var(--bg-card);
+  min-height: 120px;
   padding: 8px;
   cursor: pointer;
   transition: background var(--transition-base);
   position: relative;
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-cell:nth-child(7n) {
+  border-right: none;
 }
 
 .calendar-cell:hover {
-  background: var(--bg-tertiary);
+  background: var(--bg-card-hover);
 }
 
 .calendar-cell.today {
-  background: rgba(108, 99, 255, 0.06);
+  background: var(--bg-secondary);
 }
 
 .calendar-cell.other-month {
-  opacity: 0.3;
+  opacity: 0.4;
+  background: var(--bg-tertiary);
 }
 
 .calendar-day-number {
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
   width: 28px;
   height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
+  align-self: flex-end;
+  color: var(--text-primary);
 }
 
 .calendar-cell.today .calendar-day-number {
-  background: var(--accent-sunset);
+  background: #ff3b30;
   color: #fff;
-  box-shadow: 0 0 12px rgba(108, 99, 255, 0.4);
+  font-weight: 600;
 }
 
 .calendar-event {
   font-size: 11px;
-  padding: 2px 6px;
+  padding: 3px 6px;
   border-radius: 4px;
   margin-bottom: 2px;
   white-space: nowrap;
@@ -1257,6 +1269,9 @@ img {
   text-overflow: ellipsis;
   font-weight: 500;
   cursor: pointer;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
 }
 
 /* ========== CHART CONTAINERS ========== */
@@ -2198,7 +2213,7 @@ html.light .sidebar {
 }
 
 html.light .header {
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--bg-card);
   border-bottom-color: rgba(0, 0, 0, 0.06);
 }
 

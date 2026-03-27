@@ -126,7 +126,7 @@ export default function TimerPage() {
                     letter-spacing: 6px;
                     text-align: center;
                     padding: 32px 0 24px;
-                    background: linear-gradient(135deg, var(--accent-primary), var(--accent-emerald));
+                    background: linear-gradient(135deg, var(--accent-sunset), var(--accent-emerald));
                     -webkit-background-clip: text;
                     -webkit-text-fill-color: transparent;
                     background-clip: text;
@@ -225,7 +225,7 @@ export default function TimerPage() {
                         ← Back to Command Center
                     </button>
                     <h1 style={{ fontSize: '28px', fontWeight: '800', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <TimerIcon size={28} className="text-accent-primary" /> Focus Timer
+                        <TimerIcon size={28} style={{ color: 'var(--accent-sunset)' }} /> Focus Timer
                     </h1>
                     <p style={{ color: 'var(--text-secondary)' }}>Track your study sessions and visualize your daily progress.</p>
                 </header>
@@ -272,7 +272,7 @@ export default function TimerPage() {
 
                     {/* Today summary */}
                     <div className="today-total">
-                        Today's total: <span>{formatDuration(todayTotal + (running ? elapsed : 0))}</span>
+                        Today's total: <span style={{ color: 'var(--text-primary)', fontWeight: '600' }}>{formatDuration(todayTotal + elapsed)}</span>
                         &nbsp;·&nbsp; {todaySessions.length} session{todaySessions.length !== 1 ? 's' : ''}
                     </div>
 

@@ -126,7 +126,7 @@ export default function CalendarPage() {
 
     return (
         <AppLayout>
-            <Header title="📜 Quest Log" subtitle={`${MONTHS[currentDate.getMonth()]} ${currentDate.getFullYear()}`} />
+            <Header title="📅 Calendar" subtitle={`${MONTHS[currentDate.getMonth()]} ${currentDate.getFullYear()}`} />
             <div className="page-content">
                 {/* Calendar Controls */}
                 <div className="flex items-center justify-between mb-24">
@@ -160,9 +160,9 @@ export default function CalendarPage() {
                                     <div
                                         key={ev._id || j}
                                         className="calendar-event"
-                                        style={{ background: `${ev.color}22`, color: ev.color, borderLeft: `3px solid ${ev.color}` }}
+                                        style={{ background: ev.color }}
                                         onClick={(e) => { e.stopPropagation(); }}
-                                        title={`${ev.title} — Double-click to abandon`}
+                                        title={`${ev.title} — Double-click to delete`}
                                         onDoubleClick={() => deleteSchedule(ev._id)}
                                     >
                                         {ev.title}
@@ -181,16 +181,16 @@ export default function CalendarPage() {
                     <div className="modal-overlay" onClick={() => setShowModal(false)}>
                         <div className="modal" onClick={(e) => e.stopPropagation()}>
                             <div className="modal-header">
-                                <h2>📜 New Quest Entry</h2>
+                                <h2>📅 New Event</h2>
                                 <button className="btn btn-ghost" onClick={() => setShowModal(false)}>✕</button>
                             </div>
                             <form onSubmit={handleSubmit}>
                                 <div className="modal-body">
                                     <div className="form-group">
-                                        <label className="form-label">Quest Name</label>
+                                        <label className="form-label">Event Name</label>
                                         <input
                                             className="form-input"
-                                            placeholder="e.g., Training Session, Study Quest..."
+                                            placeholder="e.g., Team Meeting, Study Session..."
                                             value={formData.title}
                                             onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                                             required
@@ -220,7 +220,7 @@ export default function CalendarPage() {
                                         </div>
                                     </div>
                                     <div className="form-group">
-                                        <label className="form-label">Rarity Color</label>
+                                        <label className="form-label">Event Color</label>
                                         <div className="flex gap-8">
                                             {colorOptions.map((c) => (
                                                 <div
@@ -242,7 +242,7 @@ export default function CalendarPage() {
                                         <label className="form-label">Notes (optional)</label>
                                         <textarea
                                             className="form-textarea"
-                                            placeholder="Add quest notes..."
+                                            placeholder="Add event notes..."
                                             value={formData.description}
                                             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                                             rows={2}
@@ -251,7 +251,7 @@ export default function CalendarPage() {
                                 </div>
                                 <div className="modal-footer">
                                     <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)}>Cancel</button>
-                                    <button type="submit" className="btn btn-primary springy-btn">📜 Add to Log</button>
+                                    <button type="submit" className="btn btn-primary springy-btn">Add Event</button>
                                 </div>
                             </form>
                         </div>

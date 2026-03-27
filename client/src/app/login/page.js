@@ -4,13 +4,14 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
+import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
 
 export default function LoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
-    const [darkMode, setDarkMode] = useState(true);
     const { login } = useAuth();
     const router = useRouter();
 
@@ -28,376 +29,190 @@ export default function LoginPage() {
         }
     };
 
-    // Generate 50 spans with inline computed transform & delay
-    const spans = Array.from({ length: 50 }, (_, i) => {
-        const rotation = i * (360 / 50);
-        const delay = i * (3 / 50);
-        return (
-            <span
-                key={i}
-                className="ring-bar"
-                style={{
-                    transform: `scale(2.2) rotate(${rotation}deg)`,
-                    animationDelay: `${delay}s`,
-                }}
-            />
-        );
-    });
-
     return (
-        <div className={`login-container ${darkMode ? 'dark' : 'light'}`}>
-            {/* Dark/Light mode toggle */}
-            <button
-                className="theme-toggle"
-                onClick={() => setDarkMode(!darkMode)}
-                aria-label="Toggle theme"
-            >
-                {darkMode ? '☀️' : '🌙'}
-            </button>
-
-            <div className="ring-wrapper">
-                <div className="login-box">
-                    <h2>Login</h2>
-
-                    {error && (
-                        <div className="login-error">
-                            ⚠️ {error}
-                        </div>
-                    )}
-
-                    <form onSubmit={handleSubmit}>
-                        <div className="input-box">
-                            <input
-                                type="email"
-                                required
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                            />
-                            <label>Email</label>
-                        </div>
-                        <div className="input-box">
-                            <input
-                                type="password"
-                                required
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                            />
-                            <label>Password</label>
-                        </div>
-                        <div className="forgot-password">
-                            <Link href="/forgot-password">Forgot Password?</Link>
-                        </div>
-                        <button type="submit" className="login-btn" disabled={loading}>
-                            {loading ? 'Logging in...' : 'Login'}
-                        </button>
-                        <div className="signup-link">
-                            <Link href="/register">Signup</Link>
-                        </div>
-                        <div style={{ marginTop: '24px', textAlign: 'center', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '20px' }}>
-                            <Link
-                                href="/team"
-                                style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '8px',
-                                    padding: '10px',
-                                    color: 'var(--text-secondary)',
-                                    textDecoration: 'none',
-                                    fontSize: '14px',
-                                    fontWeight: '500',
-                                    background: 'transparent',
-                                    borderRadius: '8px',
-                                    transition: 'all 0.2s',
-                                    border: 'none',
-                                    opacity: 0.8
-                                }}
-                                onMouseOver={(e) => {
-                                    e.currentTarget.style.color = 'var(--accent-sunset)';
-                                    e.currentTarget.style.opacity = '1';
-                                    e.currentTarget.style.transform = 'translateY(-2px)';
-                                }}
-                                onMouseOut={(e) => {
-                                    e.currentTarget.style.color = 'var(--text-secondary)';
-                                    e.currentTarget.style.opacity = '0.8';
-                                    e.currentTarget.style.transform = 'translateY(0)';
-                                }}
-                            >
-                                👥 Meet the Developers
-                            </Link>
-                        </div>
-                    </form>
-                </div>
-
-                {spans}
+        <div style={{
+            minHeight: '100vh',
+            backgroundColor: '#f9fafb',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontFamily: '"Inter", sans-serif',
+            padding: '20px'
+        }}>
+            {/* Header */}
+            <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+                <h1 style={{ color: '#3b82f6', fontSize: '36px', fontWeight: '800', marginBottom: '8px', letterSpacing: '-0.5px' }}>
+                    ZenithTrack
+                </h1>
+                <p style={{ color: '#6b7280', fontSize: '16px' }}>
+                    Your productivity overview
+                </p>
             </div>
 
-            <style jsx global>{`
-                @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap");
+            {/* Login Card */}
+            <div style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '12px',
+                padding: '40px',
+                boxShadow: '0 4px 20px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.05)',
+                width: '100%',
+                maxWidth: '440px'
+            }}>
+                {error && (
+                    <div style={{
+                        backgroundColor: '#fef2f2',
+                        color: '#ef4444',
+                        padding: '12px',
+                        borderRadius: '8px',
+                        marginBottom: '20px',
+                        fontSize: '14px',
+                        textAlign: 'center',
+                        border: '1px solid #fca5a5'
+                    }}>
+                        {error}
+                    </div>
+                )}
 
-                * {
-                    margin: 0;
-                    padding: 0;
-                    box-sizing: border-box;
-                }
-            `}</style>
+                <form onSubmit={handleSubmit}>
+                    {/* Email Input */}
+                    <div style={{ marginBottom: '16px', position: 'relative' }}>
+                        <Mail color="#9ca3af" size={20} style={{ position: 'absolute', left: '16px', top: '14px' }} />
+                        <input
+                            type="email"
+                            placeholder="Email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                            style={{
+                                width: '100%',
+                                padding: '14px 16px 14px 48px',
+                                border: '1px solid #e5e7eb',
+                                borderRadius: '8px',
+                                backgroundColor: '#f9fafb',
+                                fontSize: '15px',
+                                color: '#111827',
+                                outline: 'none',
+                                transition: 'border-color 0.2s',
+                            }}
+                            onFocus={(e) => e.target.style.borderColor = '#3b82f6'}
+                            onBlur={(e) => { if (!email) e.target.style.borderColor = '#e5e7eb'; }}
+                        />
+                    </div>
 
-            <style jsx>{`
-                .login-container {
-                    position: fixed;
-                    top: 0;
-                    left: 0;
-                    width: 100vw;
-                    height: 100vh;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    font-family: "Poppins", sans-serif;
-                    overflow: hidden;
-                    transition: background 0.5s ease;
-                }
+                    {/* Password Input */}
+                    <div style={{ marginBottom: '24px', position: 'relative' }}>
+                        <Lock color="#9ca3af" size={20} style={{ position: 'absolute', left: '16px', top: '14px' }} />
+                        <input
+                            type={showPassword ? 'text' : 'password'}
+                            placeholder="Password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                            style={{
+                                width: '100%',
+                                padding: '14px 48px 14px 48px',
+                                border: '1px solid #e5e7eb',
+                                borderRadius: '8px',
+                                backgroundColor: '#f9fafb',
+                                fontSize: '15px',
+                                color: '#111827',
+                                outline: 'none',
+                                transition: 'border-color 0.2s',
+                            }}
+                            onFocus={(e) => e.target.style.borderColor = '#3b82f6'}
+                            onBlur={(e) => { if (!password) e.target.style.borderColor = '#e5e7eb'; }}
+                        />
+                        <button
+                            type="button"
+                            onClick={() => setShowPassword(!showPassword)}
+                            style={{
+                                position: 'absolute',
+                                right: '16px',
+                                top: '14px',
+                                background: 'transparent',
+                                border: 'none',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center'
+                            }}
+                        >
+                            {showPassword ? <EyeOff color="#9ca3af" size={20} /> : <Eye color="#9ca3af" size={20} />}
+                        </button>
+                    </div>
 
-                /* Dark mode (default) */
-                .login-container.dark {
-                    background: #0c0c0c;
-                }
+                    {/* Login Button */}
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        style={{
+                            width: '100%',
+                            backgroundColor: '#3b82f6',
+                            color: '#ffffff',
+                            padding: '14px',
+                            borderRadius: '8px',
+                            fontWeight: '600',
+                            fontSize: '16px',
+                            border: 'none',
+                            cursor: loading ? 'not-allowed' : 'pointer',
+                            opacity: loading ? 0.8 : 1,
+                            marginBottom: '20px',
+                            transition: 'background-color 0.2s'
+                        }}
+                        onMouseOver={(e) => !loading && (e.currentTarget.style.backgroundColor = '#2563eb')}
+                        onMouseOut={(e) => !loading && (e.currentTarget.style.backgroundColor = '#3b82f6')}
+                    >
+                        {loading ? 'Logging in...' : 'Log In'}
+                    </button>
 
-                /* Light mode */
-                .login-container.light {
-                    background: #f0f2f5;
-                }
+                    {/* Forgot Password Link */}
+                    <div style={{ textAlign: 'center', marginBottom: '24px' }}>
+                        <Link href="/forgot-password" style={{ color: '#3b82f6', fontSize: '14px', textDecoration: 'none' }} onMouseOver={(e) => e.currentTarget.style.textDecoration = 'underline'} onMouseOut={(e) => e.currentTarget.style.textDecoration = 'none'}>
+                            Forgot password?
+                        </Link>
+                    </div>
 
-                /* Theme toggle button */
-                .theme-toggle {
-                    position: fixed;
-                    top: 24px;
-                    right: 24px;
-                    z-index: 10;
-                    width: 48px;
-                    height: 48px;
-                    border-radius: 50%;
-                    border: 2px solid rgba(108, 99, 255, 0.3);
-                    cursor: pointer;
-                    font-size: 22px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    transition: all 0.3s ease;
-                }
+                    {/* Divider */}
+                    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '24px' }}>
+                        <div style={{ flex: 1, height: '1px', backgroundColor: '#e5e7eb' }}></div>
+                        <span style={{ padding: '0 16px', color: '#9ca3af', fontSize: '14px' }}>or</span>
+                        <div style={{ flex: 1, height: '1px', backgroundColor: '#e5e7eb' }}></div>
+                    </div>
 
-                .dark .theme-toggle {
-                    background: rgba(255, 255, 255, 0.05);
-                }
+                    {/* Create Account Button */}
+                    <button
+                        type="button"
+                        onClick={() => router.push('/register')}
+                        style={{
+                            width: '100%',
+                            backgroundColor: '#22c55e',
+                            color: '#ffffff',
+                            padding: '14px',
+                            borderRadius: '8px',
+                            fontWeight: '600',
+                            fontSize: '16px',
+                            border: 'none',
+                            cursor: 'pointer',
+                            transition: 'background-color 0.2s'
+                        }}
+                        onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#16a34a')}
+                        onMouseOut={(e) => (e.currentTarget.style.backgroundColor = '#22c55e')}
+                    >
+                        Create New Account
+                    </button>
+                </form>
+            </div>
 
-                .light .theme-toggle {
-                    background: rgba(0, 0, 0, 0.05);
-                    border-color: rgba(108, 99, 255, 0.4);
-                }
-
-                .theme-toggle:hover {
-                    transform: scale(1.1) rotate(20deg);
-                    border-color: #6C63FF;
-                    box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
-                }
-
-                .ring-wrapper {
-                    position: relative;
-                    width: 256px;
-                    height: 256px;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                }
-
-                .ring-wrapper :global(.ring-bar) {
-                    position: absolute;
-                    left: 0;
-                    width: 32px;
-                    height: 6px;
-                    border-radius: 8px;
-                    transform-origin: 128px;
-                    animation: animateBlink 3s linear infinite;
-                    transition: background 0.5s ease;
-                }
-
-                .dark .ring-wrapper :global(.ring-bar) {
-                    background: #2c4766;
-                }
-
-                .light .ring-wrapper :global(.ring-bar) {
-                    background: #c8d0da;
-                }
-
-                @keyframes animateBlink {
-                    0% {
-                        background: #6C63FF;
-                    }
-                    25% {
-                        background: inherit;
-                    }
-                }
-
-                .login-box {
-                    position: absolute;
-                    width: 400px;
-                    z-index: 1;
-                }
-
-                .login-box form {
-                    width: 100%;
-                    padding: 0 50px;
-                }
-
-                h2 {
-                    font-size: 2em;
-                    color: #6C63FF;
-                    text-align: center;
-                }
-
-                .login-error {
-                    text-align: center;
-                    color: #ff4444;
-                    font-size: 0.85em;
-                    margin: 10px 50px;
-                    padding: 8px 12px;
-                    background: rgba(255, 68, 68, 0.1);
-                    border: 1px solid rgba(255, 68, 68, 0.3);
-                    border-radius: 8px;
-                }
-
-                .input-box {
-                    position: relative;
-                    margin: 25px 0;
-                }
-
-                .input-box input {
-                    width: 100%;
-                    height: 50px;
-                    background: transparent;
-                    outline: none;
-                    border-radius: 40px;
-                    font-size: 1em;
-                    padding: 0 20px;
-                    transition: 0.5s;
-                    font-family: "Poppins", sans-serif;
-                }
-
-                .dark .input-box input {
-                    border: 2px solid #2c4766;
-                    color: #fff;
-                }
-
-                .light .input-box input {
-                    border: 2px solid #bcc3ce;
-                    color: #1a1a2e;
-                }
-
-                .input-box input:focus,
-                .input-box input:valid {
-                    border-color: #6C63FF;
-                }
-
-                .input-box label {
-                    position: absolute;
-                    top: 50%;
-                    left: 20px;
-                    transform: translateY(-50%);
-                    font-size: 1em;
-                    pointer-events: none;
-                    transition: 0.5s ease;
-                }
-
-                .dark .input-box label {
-                    color: #fff;
-                }
-
-                .light .input-box label {
-                    color: #555;
-                }
-
-                .input-box input:focus ~ label,
-                .input-box input:valid ~ label {
-                    top: 1px;
-                    font-size: 0.8em;
-                    padding: 0 6px;
-                    color: #6C63FF;
-                }
-
-                .dark .input-box input:focus ~ label,
-                .dark .input-box input:valid ~ label {
-                    background-color: #0c0c0c;
-                }
-
-                .light .input-box input:focus ~ label,
-                .light .input-box input:valid ~ label {
-                    background-color: #f0f2f5;
-                }
-
-                .forgot-password {
-                    margin: -15px 0 10px;
-                    text-align: center;
-                }
-
-                .forgot-password a {
-                    font-size: 0.85em;
-                    text-decoration: none;
-                    transition: color 0.3s;
-                }
-
-                .dark .forgot-password a {
-                    color: #fff;
-                }
-
-                .light .forgot-password a {
-                    color: #555;
-                }
-
-                .forgot-password a:hover {
-                    text-decoration: underline;
-                    color: #6C63FF;
-                }
-
-                .login-btn {
-                    width: 100%;
-                    height: 45px;
-                    border-radius: 45px;
-                    background: #6C63FF;
-                    border: none;
-                    outline: none;
-                    cursor: pointer;
-                    font-size: 1em;
-                    color: #fff;
-                    font-weight: 600;
-                    font-family: "Poppins", sans-serif;
-                    transition: 0.3s;
-                }
-
-                .login-btn:hover {
-                    background: #5A52E0;
-                    transform: scale(1.02);
-                }
-
-                .login-btn:disabled {
-                    opacity: 0.7;
-                    cursor: not-allowed;
-                    transform: none;
-                }
-
-                .signup-link {
-                    margin: 20px 0 10px;
-                    text-align: center;
-                }
-
-                .signup-link :global(a) {
-                    font-size: 1em;
-                    color: #6C63FF;
-                    text-decoration: none;
-                    font-weight: 600;
-                }
-
-                .signup-link :global(a:hover) {
-                    text-decoration: underline;
-                }
-            `}</style>
+            {/* Footer */}
+            <div style={{ textAlign: 'center', marginTop: '32px' }}>
+                <p style={{ color: '#6b7280', fontSize: '13px', marginBottom: '8px' }}>
+                    ZenithTrack - Organize your productivity
+                </p>
+                <Link href="/team" style={{ color: '#3b82f6', fontSize: '14px', fontWeight: '500', textDecoration: 'none' }} onMouseOver={(e) => e.currentTarget.style.textDecoration = 'underline'} onMouseOut={(e) => e.currentTarget.style.textDecoration = 'none'}>
+                    Meet the Developers
+                </Link>
+            </div>
         </div>
     );
 }
