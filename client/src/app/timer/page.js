@@ -7,7 +7,7 @@ import {
 } from 'recharts';
 import { Play, Pause, Square, RotateCcw, Timer as TimerIcon, Save, TrendingUp, BookOpen } from 'lucide-react';
 
-const API = 'http://localhost:5000/api/study-sessions';
+const API = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api') + '/study-sessions';
 const getToken = () => typeof window !== 'undefined' ? localStorage.getItem('zenith_token') : null;
 
 function formatDuration(secs) {

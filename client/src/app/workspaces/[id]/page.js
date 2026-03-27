@@ -33,7 +33,8 @@ export default function WorkspaceDetail({ params }) {
             const config = {
                 headers: { Authorization: `Bearer ${localStorage.getItem('zenith_token')}` }
             };
-            const res = await axios.get(`http://localhost:5000/api/workspaces/${id}`, config);
+            const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+            const res = await axios.get(`${API_BASE}/workspaces/${id}`, config);
             setWorkspace(res.data.workspace);
             setResources(res.data.resources);
             setLoading(false);

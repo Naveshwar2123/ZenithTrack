@@ -26,7 +26,8 @@ export default function ConsistencyPage() {
                 },
                 timeout: 5000 // 5 second timeout
             };
-            const res = await axios.get('http://localhost:5000/api/consistency', config);
+            const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+            const res = await axios.get(`${API_BASE}/consistency`, config);
             setLogs(res.data);
             setLoading(false);
         } catch (err) {
@@ -68,7 +69,8 @@ export default function ConsistencyPage() {
                     Authorization: `Bearer ${localStorage.getItem('zenith_token')}`
                 }
             };
-            await axios.post('http://localhost:5000/api/consistency', {
+            const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+            await axios.post(`${API_BASE}/consistency`, {
                 date,
                 metrics: { [category]: status }
             }, config);

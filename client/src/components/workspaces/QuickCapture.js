@@ -44,7 +44,8 @@ export default function QuickCapture({ workspaceId, isOpen, onClose, onResourceA
                 headers: { Authorization: `Bearer ${localStorage.getItem('zenith_token')}` }
             };
 
-            const res = await axios.post(`http://localhost:5000/api/workspaces/${workspaceId}/resources`, {
+            const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+            const res = await axios.post(`${API_BASE}/workspaces/${workspaceId}/resources`, {
                 title,
                 content, // This will be text, URL, or DataURL depending on type
                 type: selectedType,

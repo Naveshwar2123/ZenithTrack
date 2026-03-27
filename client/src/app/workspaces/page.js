@@ -24,7 +24,8 @@ export default function WorkspacesDashboard() {
             const config = {
                 headers: { Authorization: `Bearer ${localStorage.getItem('zenith_token')}` }
             };
-            const res = await axios.get('http://localhost:5000/api/workspaces', config);
+            const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+            const res = await axios.get(`${API_BASE}/workspaces`, config);
             setWorkspaces(res.data);
             setLoading(false);
         } catch (err) {
@@ -39,7 +40,8 @@ export default function WorkspacesDashboard() {
             const config = {
                 headers: { Authorization: `Bearer ${localStorage.getItem('zenith_token')}` }
             };
-            const res = await axios.post('http://localhost:5000/api/workspaces', {
+            const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+            const res = await axios.post(`${API_BASE}/workspaces`, {
                 name: newWorkspaceName,
                 description: newWorkspaceDesc
             }, config);
