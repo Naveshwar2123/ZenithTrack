@@ -39,7 +39,7 @@ export default function ConsistencyPage() {
             }
             setLoading(false);
         }
-    };
+    }; 
 
     const handleUpdate = async (date, category, status) => {
         // Optimistic update
