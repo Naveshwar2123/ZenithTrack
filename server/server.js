@@ -21,7 +21,7 @@ if (process.env.FRONTEND_URL) {
 }
 
 app.use(cors({
-    origin: function(origin, callback) {
+    origin: function (origin, callback) {
         if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
             callback(null, true);
         } else {
@@ -44,6 +44,11 @@ app.use('/api/study-sessions', studySessionRoutes);
 // Health check
 app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+// Root route
+app.get('/', (req, res) => {
+    res.send('ZenithTrack API is running...');
 });
 
 // Error handling
