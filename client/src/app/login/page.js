@@ -38,7 +38,7 @@ export default function LoginPage() {
             alignItems: 'center',
             justifyContent: 'center',
             fontFamily: '"Inter", sans-serif',
-            padding: '20px'
+            padding: '50px'
         }}>
             {/* Header */}
             <div style={{ textAlign: 'center', marginBottom: '32px' }}>
